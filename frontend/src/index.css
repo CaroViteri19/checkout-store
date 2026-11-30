@@ -1,0 +1,389 @@
+/* Estilos de la tienda. Diseño pensado primero para celular. */
+
+:root {
+  --primary: #1b7f5b;
+  --primary-dark: #145f44;
+  --text: #1f2933;
+  --muted: #616e7c;
+  --border: #d9e2ec;
+  --background: #f5f7fa;
+  --white: #ffffff;
+  --error: #c62828;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2 {
+  margin: 0 0 8px;
+}
+
+.header {
+  background: var(--primary);
+  color: var(--white);
+  padding: 16px;
+}
+
+.header h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.content {
+  padding: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.message {
+  text-align: center;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.85rem;
+}
+
+/* Lista de productos: 1 columna en celular, más columnas en pantallas grandes */
+.products {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.product {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.product img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--border);
+}
+
+.product-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  flex: 1;
+}
+
+.product-body p {
+  margin: 0;
+}
+
+.price {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.stock {
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+
+.stock-out {
+  color: var(--error);
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.quantity select {
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+}
+
+/* Botones */
+.button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--primary);
+  color: var(--white);
+  cursor: pointer;
+  width: 100%;
+}
+
+.button:hover {
+  background: var(--primary-dark);
+}
+
+.button:disabled {
+  background: var(--border);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.button-light {
+  background: var(--white);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.button-light:hover {
+  background: var(--background);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Modal de tarjeta y entrega: pantalla completa en celular */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.modal {
+  background: var(--white);
+  width: 100%;
+  min-height: 100%;
+  padding: 16px;
+}
+
+@media (min-width: 640px) {
+  .overlay {
+    align-items: center;
+    padding: 24px;
+  }
+
+  .modal {
+    max-width: 480px;
+    min-height: auto;
+    border-radius: 12px;
+  }
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+legend {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.field span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.field input {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.card-number {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Logos de franquicia hechos con CSS */
+.brand {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 30px;
+  border-radius: 4px;
+  vertical-align: middle;
+}
+
+.brand-visa {
+  background: #1a1f71;
+  color: var(--white);
+  font-weight: 800;
+  font-style: italic;
+  font-size: 0.8rem;
+}
+
+.brand-mc {
+  background: #252525;
+}
+
+.brand-mc i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #eb001b;
+}
+
+.brand-mc i + i {
+  background: #f79e1b;
+  margin-left: -6px;
+  opacity: 0.9;
+}
+
+/* Backdrop del resumen: capa de atrás (título) y capa de adelante (detalle) */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--primary);
+  z-index: 10;
+}
+
+.backdrop-back {
+  color: var(--white);
+  padding: 24px 16px;
+}
+
+.backdrop-back p {
+  margin: 0;
+}
+
+.backdrop-front {
+  flex: 1;
+  background: var(--white);
+  border-radius: 16px 16px 0 0;
+  padding: 24px 16px;
+  overflow-y: auto;
+  animation: slide-up 0.3s ease-out;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 640px) {
+  .backdrop-back,
+  .backdrop-front {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.summary dd {
+  margin: 0;
+  text-align: right;
+}
+
+.summary .total {
+  font-weight: 700;
+  font-size: 1.1rem;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.card-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Resultado del pago */
+.result {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  max-width: 480px;
+  margin: 0 auto;
+  border-top: 6px solid var(--muted);
+}
+
+.result-approved {
+  border-top-color: var(--primary);
+}
+
+.result-failed {
+  border-top-color: var(--error);
+}
+
+.result-pending {
+  border-top-color: #f0b429;
+}
