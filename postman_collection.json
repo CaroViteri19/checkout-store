@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "Checkout Store API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "transactionId", "value": "" },
+    { "key": "customerId", "value": "" },
+    { "key": "deliveryId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Listar productos",
+      "request": { "method": "GET", "url": "{{baseUrl}}/products" }
+    },
+    {
+      "name": "Ver un producto",
+      "request": { "method": "GET", "url": "{{baseUrl}}/products/1" }
+    },
+    {
+      "name": "Crear transacción",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/transactions",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": 1,\n  \"quantity\": 1,\n  \"customer\": { \"fullName\": \"Ana Pérez\", \"email\": \"ana@mail.com\", \"phone\": \"3001234567\" },\n  \"delivery\": { \"address\": \"Calle 1 # 2-3\", \"city\": \"Bogotá\" },\n  \"cardToken\": \"tok_stagtest_...\",\n  \"installments\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Ver transacción",
+      "request": { "method": "GET", "url": "{{baseUrl}}/transactions/{{transactionId}}" }
+    },
+    {
+      "name": "Ver entrega de una transacción",
+      "request": { "method": "GET", "url": "{{baseUrl}}/transactions/{{transactionId}}/delivery" }
+    },
+    {
+      "name": "Ver cliente",
+      "request": { "method": "GET", "url": "{{baseUrl}}/customers/{{customerId}}" }
+    },
+    {
+      "name": "Ver entrega",
+      "request": { "method": "GET", "url": "{{baseUrl}}/deliveries/{{deliveryId}}" }
+    }
+  ]
+}
